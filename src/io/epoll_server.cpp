@@ -1,4 +1,6 @@
 #include "epoll_server.h"
+#include <stdexcept>
 
-// TODO (Antigravity, future phase): implement per the header, only when
-// explicitly asked to move IOMode from THREAD_POOL to EPOLL.
+void EpollServer::start(ICache* cache, int port) {
+    throw std::runtime_error("EpollServer not yet implemented");
+}

@@ -29,21 +29,17 @@ public:
 private:
     size_t capacity_;
     std::unordered_map<std::string, Node*> map_; // ONE map, not two — see README
-    Node* head_ = nullptr; // least-recently-used end (evicted first)
-    Node* tail_ = nullptr; // most-recently-used end
+    Node* head_ = nullptr; // dummy head (least-recently-used end)
+    Node* tail_ = nullptr; // dummy tail (most-recently-used end)
 
+    void add_node(Node* node);
+    void remove_node(Node* node);
     void move_to_tail(Node* node);
     void evict_head();
-    void unlink(Node* node);
 };
 
-// TODO (Antigravity, Phase 1):
+// TODO (Phase 1):
 // - Implement all methods above.
-// - KNOWN BUG TO AVOID (seen in an earlier hand-rolled version of this
-//   exact logic): after unlink()-ing the head or tail node, the NEW
-//   head/tail's now-dangling prev/next pointer must be explicitly set to
-//   nullptr. Double-check this in both get() (recency move) and
-//   evict_head() (capacity eviction) paths.
 // - evict_head() must `delete` the Node* — no memory leak. Run with
 //   ENABLE_ASAN=ON and confirm clean.
 // - Write unit tests in tests/test_lru_cache.cpp BEFORE moving to Phase 2:

@@ -96,14 +96,53 @@ These are deliberately deferred, not forgotten — each has a clear plug-in poin
 
 ---
 
+## Prerequisites — Linux required (WSL2 on Windows)
+
+This project uses POSIX sockets and (later) epoll — Linux-only APIs with no
+native Windows equivalent. On Windows, everything below must run inside
+**WSL2** (a real Linux environment Windows hosts), not in PowerShell/Git
+Bash/plain Windows gcc.
+
+- **Linux or WSL2 Ubuntu**, with:
+  - `build-essential` (gcc/g++, make)
+  - `cmake` (>= 3.16)
+  - `git`
+
+- **Keep the repo inside the WSL filesystem** (e.g. `~/swiftcache`), not
+  under `/mnt/c/...` — the Windows-drive mount is noticeably slower for
+  compiling.
+- Point terminal at the WSL/Ubuntu profile before running any
+  script here, not PowerShell or Git Bash.
+
+### Running the Server Locally
+
+Before starting the server for the first time, you must grant execution permissions to the startup script:
+
+```bash
+# 1. Make the script executable
+chmod +x scripts/run_local.sh
+
+# 2. Start the local server [After building as shown below]
+./scripts/run_local.sh
+```
+
 ## Build & Run
 
 ```bash
+./scripts/check_setup.sh    # verifies build-essential/cmake/git are present
 ./scripts/build.sh          # builds with AddressSanitizer on by default
 ./scripts/run_local.sh      # starts the server on Config::port
 ```
 
-Test manually: `nc localhost 9000`, then type a raw command by hand.
+## client/user command to send the request:
+Test manually in terminal: `nc localhost 9000`, then type a raw command by hand 
+For Example:
+```
+nc localhost 9000
+SET testkey1 value1 10
+GET testkey1
+DEL testkey1
+```
 
 ## Benchmark Results
 
