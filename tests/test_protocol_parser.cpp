@@ -10,3 +10,7 @@
 //   parsing — see README > Architecture Decisions > Protocol.
 // - A malformed line → Command{type=UNKNOWN} returned, buffer correctly
 //   advances past it (parser doesn't get stuck).
+
+int main() {
+    return 0;
+}

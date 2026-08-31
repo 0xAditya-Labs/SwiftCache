@@ -155,6 +155,58 @@ swiftcache_bench/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/swiftcache_bench.dir/build.make CMakeFiles/swiftcache_bench.dir/build
 .PHONY : swiftcache_bench/fast
 
+#=============================================================================
+# Target rules for targets named test_lru_cache
+
+# Build rule for target.
+test_lru_cache: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_lru_cache
+.PHONY : test_lru_cache
+
+# fast build rule for target.
+test_lru_cache/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_lru_cache.dir/build.make CMakeFiles/test_lru_cache.dir/build
+.PHONY : test_lru_cache/fast
+
+#=============================================================================
+# Target rules for targets named test_ttl
+
+# Build rule for target.
+test_ttl: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_ttl
+.PHONY : test_ttl
+
+# fast build rule for target.
+test_ttl/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_ttl.dir/build.make CMakeFiles/test_ttl.dir/build
+.PHONY : test_ttl/fast
+
+#=============================================================================
+# Target rules for targets named test_protocol_parser
+
+# Build rule for target.
+test_protocol_parser: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_protocol_parser
+.PHONY : test_protocol_parser
+
+# fast build rule for target.
+test_protocol_parser/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_protocol_parser.dir/build.make CMakeFiles/test_protocol_parser.dir/build
+.PHONY : test_protocol_parser/fast
+
+#=============================================================================
+# Target rules for targets named test_concurrency
+
+# Build rule for target.
+test_concurrency: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_concurrency
+.PHONY : test_concurrency
+
+# fast build rule for target.
+test_concurrency/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_concurrency.dir/build.make CMakeFiles/test_concurrency.dir/build
+.PHONY : test_concurrency/fast
+
 src/concurrency/global_lock_cache.o: src/concurrency/global_lock_cache.cpp.o
 .PHONY : src/concurrency/global_lock_cache.o
 
@@ -371,6 +423,102 @@ src/ttl/reaper.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/swiftcache_lib.dir/build.make CMakeFiles/swiftcache_lib.dir/src/ttl/reaper.cpp.s
 .PHONY : src/ttl/reaper.cpp.s
 
+tests/test_concurrency.o: tests/test_concurrency.cpp.o
+.PHONY : tests/test_concurrency.o
+
+# target to build an object file
+tests/test_concurrency.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_concurrency.dir/build.make CMakeFiles/test_concurrency.dir/tests/test_concurrency.cpp.o
+.PHONY : tests/test_concurrency.cpp.o
+
+tests/test_concurrency.i: tests/test_concurrency.cpp.i
+.PHONY : tests/test_concurrency.i
+
+# target to preprocess a source file
+tests/test_concurrency.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_concurrency.dir/build.make CMakeFiles/test_concurrency.dir/tests/test_concurrency.cpp.i
+.PHONY : tests/test_concurrency.cpp.i
+
+tests/test_concurrency.s: tests/test_concurrency.cpp.s
+.PHONY : tests/test_concurrency.s
+
+# target to generate assembly for a file
+tests/test_concurrency.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_concurrency.dir/build.make CMakeFiles/test_concurrency.dir/tests/test_concurrency.cpp.s
+.PHONY : tests/test_concurrency.cpp.s
+
+tests/test_lru_cache.o: tests/test_lru_cache.cpp.o
+.PHONY : tests/test_lru_cache.o
+
+# target to build an object file
+tests/test_lru_cache.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_lru_cache.dir/build.make CMakeFiles/test_lru_cache.dir/tests/test_lru_cache.cpp.o
+.PHONY : tests/test_lru_cache.cpp.o
+
+tests/test_lru_cache.i: tests/test_lru_cache.cpp.i
+.PHONY : tests/test_lru_cache.i
+
+# target to preprocess a source file
+tests/test_lru_cache.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_lru_cache.dir/build.make CMakeFiles/test_lru_cache.dir/tests/test_lru_cache.cpp.i
+.PHONY : tests/test_lru_cache.cpp.i
+
+tests/test_lru_cache.s: tests/test_lru_cache.cpp.s
+.PHONY : tests/test_lru_cache.s
+
+# target to generate assembly for a file
+tests/test_lru_cache.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_lru_cache.dir/build.make CMakeFiles/test_lru_cache.dir/tests/test_lru_cache.cpp.s
+.PHONY : tests/test_lru_cache.cpp.s
+
+tests/test_protocol_parser.o: tests/test_protocol_parser.cpp.o
+.PHONY : tests/test_protocol_parser.o
+
+# target to build an object file
+tests/test_protocol_parser.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_protocol_parser.dir/build.make CMakeFiles/test_protocol_parser.dir/tests/test_protocol_parser.cpp.o
+.PHONY : tests/test_protocol_parser.cpp.o
+
+tests/test_protocol_parser.i: tests/test_protocol_parser.cpp.i
+.PHONY : tests/test_protocol_parser.i
+
+# target to preprocess a source file
+tests/test_protocol_parser.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_protocol_parser.dir/build.make CMakeFiles/test_protocol_parser.dir/tests/test_protocol_parser.cpp.i
+.PHONY : tests/test_protocol_parser.cpp.i
+
+tests/test_protocol_parser.s: tests/test_protocol_parser.cpp.s
+.PHONY : tests/test_protocol_parser.s
+
+# target to generate assembly for a file
+tests/test_protocol_parser.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_protocol_parser.dir/build.make CMakeFiles/test_protocol_parser.dir/tests/test_protocol_parser.cpp.s
+.PHONY : tests/test_protocol_parser.cpp.s
+
+tests/test_ttl.o: tests/test_ttl.cpp.o
+.PHONY : tests/test_ttl.o
+
+# target to build an object file
+tests/test_ttl.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_ttl.dir/build.make CMakeFiles/test_ttl.dir/tests/test_ttl.cpp.o
+.PHONY : tests/test_ttl.cpp.o
+
+tests/test_ttl.i: tests/test_ttl.cpp.i
+.PHONY : tests/test_ttl.i
+
+# target to preprocess a source file
+tests/test_ttl.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_ttl.dir/build.make CMakeFiles/test_ttl.dir/tests/test_ttl.cpp.i
+.PHONY : tests/test_ttl.cpp.i
+
+tests/test_ttl.s: tests/test_ttl.cpp.s
+.PHONY : tests/test_ttl.s
+
+# target to generate assembly for a file
+tests/test_ttl.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_ttl.dir/build.make CMakeFiles/test_ttl.dir/tests/test_ttl.cpp.s
+.PHONY : tests/test_ttl.cpp.s
+
 tools/benchmark/load_client.o: tools/benchmark/load_client.cpp.o
 .PHONY : tools/benchmark/load_client.o
 
@@ -406,6 +554,10 @@ help:
 	@echo "... swiftcache_bench"
 	@echo "... swiftcache_lib"
 	@echo "... swiftcache_server"
+	@echo "... test_concurrency"
+	@echo "... test_lru_cache"
+	@echo "... test_protocol_parser"
+	@echo "... test_ttl"
 	@echo "... src/concurrency/global_lock_cache.o"
 	@echo "... src/concurrency/global_lock_cache.i"
 	@echo "... src/concurrency/global_lock_cache.s"
@@ -433,6 +585,18 @@ help:
 	@echo "... src/ttl/reaper.o"
 	@echo "... src/ttl/reaper.i"
 	@echo "... src/ttl/reaper.s"
+	@echo "... tests/test_concurrency.o"
+	@echo "... tests/test_concurrency.i"
+	@echo "... tests/test_concurrency.s"
+	@echo "... tests/test_lru_cache.o"
+	@echo "... tests/test_lru_cache.i"
+	@echo "... tests/test_lru_cache.s"
+	@echo "... tests/test_protocol_parser.o"
+	@echo "... tests/test_protocol_parser.i"
+	@echo "... tests/test_protocol_parser.s"
+	@echo "... tests/test_ttl.o"
+	@echo "... tests/test_ttl.i"
+	@echo "... tests/test_ttl.s"
 	@echo "... tools/benchmark/load_client.o"
 	@echo "... tools/benchmark/load_client.i"
 	@echo "... tools/benchmark/load_client.s"

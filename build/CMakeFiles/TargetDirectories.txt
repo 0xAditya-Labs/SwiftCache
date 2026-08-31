@@ -1,5 +1,9 @@
 /home/chauhan/projects_in_linux/SwiftCache/build/CMakeFiles/swiftcache_lib.dir
 /home/chauhan/projects_in_linux/SwiftCache/build/CMakeFiles/swiftcache_server.dir
 /home/chauhan/projects_in_linux/SwiftCache/build/CMakeFiles/swiftcache_bench.dir
+/home/chauhan/projects_in_linux/SwiftCache/build/CMakeFiles/test_lru_cache.dir
+/home/chauhan/projects_in_linux/SwiftCache/build/CMakeFiles/test_ttl.dir
+/home/chauhan/projects_in_linux/SwiftCache/build/CMakeFiles/test_protocol_parser.dir
+/home/chauhan/projects_in_linux/SwiftCache/build/CMakeFiles/test_concurrency.dir
 /home/chauhan/projects_in_linux/SwiftCache/build/CMakeFiles/edit_cache.dir
 /home/chauhan/projects_in_linux/SwiftCache/build/CMakeFiles/rebuild_cache.dir

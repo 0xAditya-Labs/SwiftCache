@@ -1,0 +1,1 @@
+/usr/bin/c++ -fsanitize=address -Wl,--dependency-file=CMakeFiles/test_protocol_parser.dir/link.d CMakeFiles/test_protocol_parser.dir/tests/test_protocol_parser.cpp.o -o test_protocol_parser  libswiftcache_lib.a

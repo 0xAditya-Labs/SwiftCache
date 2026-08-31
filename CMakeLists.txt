@@ -42,6 +42,15 @@ target_link_libraries(swiftcache_server PRIVATE swiftcache_lib)
 add_executable(swiftcache_bench tools/benchmark/load_client.cpp)
 target_link_libraries(swiftcache_bench PRIVATE Threads::Threads)
 
-# TODO (Phase 1+): once tests/*.cpp have real content, add an add_executable
-# for a test binary here (link against swiftcache_lib), or introduce a
-# testing framework (Catch2/GoogleTest) if you want assertions/reporting.
+# Tests
+add_executable(test_lru_cache tests/test_lru_cache.cpp)
+target_link_libraries(test_lru_cache PRIVATE swiftcache_lib)
+
+add_executable(test_ttl tests/test_ttl.cpp)
+target_link_libraries(test_ttl PRIVATE swiftcache_lib)
+
+add_executable(test_protocol_parser tests/test_protocol_parser.cpp)
+target_link_libraries(test_protocol_parser PRIVATE swiftcache_lib)
+
+add_executable(test_concurrency tests/test_concurrency.cpp)
+target_link_libraries(test_concurrency PRIVATE swiftcache_lib)

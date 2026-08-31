@@ -66,12 +66,20 @@ CMAKE_BINARY_DIR = /home/chauhan/projects_in_linux/SwiftCache/build
 all: CMakeFiles/swiftcache_lib.dir/all
 all: CMakeFiles/swiftcache_server.dir/all
 all: CMakeFiles/swiftcache_bench.dir/all
+all: CMakeFiles/test_lru_cache.dir/all
+all: CMakeFiles/test_ttl.dir/all
+all: CMakeFiles/test_protocol_parser.dir/all
+all: CMakeFiles/test_concurrency.dir/all
 .PHONY : all
 
 # The main recursive "codegen" target.
 codegen: CMakeFiles/swiftcache_lib.dir/codegen
 codegen: CMakeFiles/swiftcache_server.dir/codegen
 codegen: CMakeFiles/swiftcache_bench.dir/codegen
+codegen: CMakeFiles/test_lru_cache.dir/codegen
+codegen: CMakeFiles/test_ttl.dir/codegen
+codegen: CMakeFiles/test_protocol_parser.dir/codegen
+codegen: CMakeFiles/test_concurrency.dir/codegen
 .PHONY : codegen
 
 # The main recursive "preinstall" target.
@@ -82,6 +90,10 @@ preinstall:
 clean: CMakeFiles/swiftcache_lib.dir/clean
 clean: CMakeFiles/swiftcache_server.dir/clean
 clean: CMakeFiles/swiftcache_bench.dir/clean
+clean: CMakeFiles/test_lru_cache.dir/clean
+clean: CMakeFiles/test_ttl.dir/clean
+clean: CMakeFiles/test_protocol_parser.dir/clean
+clean: CMakeFiles/test_concurrency.dir/clean
 .PHONY : clean
 
 #=============================================================================
@@ -179,6 +191,134 @@ CMakeFiles/swiftcache_bench.dir/codegen:
 CMakeFiles/swiftcache_bench.dir/clean:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/swiftcache_bench.dir/build.make CMakeFiles/swiftcache_bench.dir/clean
 .PHONY : CMakeFiles/swiftcache_bench.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/test_lru_cache.dir
+
+# All Build rule for target.
+CMakeFiles/test_lru_cache.dir/all: CMakeFiles/swiftcache_lib.dir/all
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_lru_cache.dir/build.make CMakeFiles/test_lru_cache.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_lru_cache.dir/build.make CMakeFiles/test_lru_cache.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/chauhan/projects_in_linux/SwiftCache/build/CMakeFiles --progress-num=16,17 "Built target test_lru_cache"
+.PHONY : CMakeFiles/test_lru_cache.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/test_lru_cache.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/chauhan/projects_in_linux/SwiftCache/build/CMakeFiles 11
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/test_lru_cache.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/chauhan/projects_in_linux/SwiftCache/build/CMakeFiles 0
+.PHONY : CMakeFiles/test_lru_cache.dir/rule
+
+# Convenience name for target.
+test_lru_cache: CMakeFiles/test_lru_cache.dir/rule
+.PHONY : test_lru_cache
+
+# codegen rule for target.
+CMakeFiles/test_lru_cache.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_lru_cache.dir/build.make CMakeFiles/test_lru_cache.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/chauhan/projects_in_linux/SwiftCache/build/CMakeFiles --progress-num=16,17 "Finished codegen for target test_lru_cache"
+.PHONY : CMakeFiles/test_lru_cache.dir/codegen
+
+# clean rule for target.
+CMakeFiles/test_lru_cache.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_lru_cache.dir/build.make CMakeFiles/test_lru_cache.dir/clean
+.PHONY : CMakeFiles/test_lru_cache.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/test_ttl.dir
+
+# All Build rule for target.
+CMakeFiles/test_ttl.dir/all: CMakeFiles/swiftcache_lib.dir/all
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_ttl.dir/build.make CMakeFiles/test_ttl.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_ttl.dir/build.make CMakeFiles/test_ttl.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/chauhan/projects_in_linux/SwiftCache/build/CMakeFiles --progress-num=20,21 "Built target test_ttl"
+.PHONY : CMakeFiles/test_ttl.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/test_ttl.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/chauhan/projects_in_linux/SwiftCache/build/CMakeFiles 11
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/test_ttl.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/chauhan/projects_in_linux/SwiftCache/build/CMakeFiles 0
+.PHONY : CMakeFiles/test_ttl.dir/rule
+
+# Convenience name for target.
+test_ttl: CMakeFiles/test_ttl.dir/rule
+.PHONY : test_ttl
+
+# codegen rule for target.
+CMakeFiles/test_ttl.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_ttl.dir/build.make CMakeFiles/test_ttl.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/chauhan/projects_in_linux/SwiftCache/build/CMakeFiles --progress-num=20,21 "Finished codegen for target test_ttl"
+.PHONY : CMakeFiles/test_ttl.dir/codegen
+
+# clean rule for target.
+CMakeFiles/test_ttl.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_ttl.dir/build.make CMakeFiles/test_ttl.dir/clean
+.PHONY : CMakeFiles/test_ttl.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/test_protocol_parser.dir
+
+# All Build rule for target.
+CMakeFiles/test_protocol_parser.dir/all: CMakeFiles/swiftcache_lib.dir/all
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_protocol_parser.dir/build.make CMakeFiles/test_protocol_parser.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_protocol_parser.dir/build.make CMakeFiles/test_protocol_parser.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/chauhan/projects_in_linux/SwiftCache/build/CMakeFiles --progress-num=18,19 "Built target test_protocol_parser"
+.PHONY : CMakeFiles/test_protocol_parser.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/test_protocol_parser.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/chauhan/projects_in_linux/SwiftCache/build/CMakeFiles 11
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/test_protocol_parser.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/chauhan/projects_in_linux/SwiftCache/build/CMakeFiles 0
+.PHONY : CMakeFiles/test_protocol_parser.dir/rule
+
+# Convenience name for target.
+test_protocol_parser: CMakeFiles/test_protocol_parser.dir/rule
+.PHONY : test_protocol_parser
+
+# codegen rule for target.
+CMakeFiles/test_protocol_parser.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_protocol_parser.dir/build.make CMakeFiles/test_protocol_parser.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/chauhan/projects_in_linux/SwiftCache/build/CMakeFiles --progress-num=18,19 "Finished codegen for target test_protocol_parser"
+.PHONY : CMakeFiles/test_protocol_parser.dir/codegen
+
+# clean rule for target.
+CMakeFiles/test_protocol_parser.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_protocol_parser.dir/build.make CMakeFiles/test_protocol_parser.dir/clean
+.PHONY : CMakeFiles/test_protocol_parser.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/test_concurrency.dir
+
+# All Build rule for target.
+CMakeFiles/test_concurrency.dir/all: CMakeFiles/swiftcache_lib.dir/all
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_concurrency.dir/build.make CMakeFiles/test_concurrency.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_concurrency.dir/build.make CMakeFiles/test_concurrency.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/chauhan/projects_in_linux/SwiftCache/build/CMakeFiles --progress-num=14,15 "Built target test_concurrency"
+.PHONY : CMakeFiles/test_concurrency.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/test_concurrency.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/chauhan/projects_in_linux/SwiftCache/build/CMakeFiles 11
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/test_concurrency.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/chauhan/projects_in_linux/SwiftCache/build/CMakeFiles 0
+.PHONY : CMakeFiles/test_concurrency.dir/rule
+
+# Convenience name for target.
+test_concurrency: CMakeFiles/test_concurrency.dir/rule
+.PHONY : test_concurrency
+
+# codegen rule for target.
+CMakeFiles/test_concurrency.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_concurrency.dir/build.make CMakeFiles/test_concurrency.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/chauhan/projects_in_linux/SwiftCache/build/CMakeFiles --progress-num=14,15 "Finished codegen for target test_concurrency"
+.PHONY : CMakeFiles/test_concurrency.dir/codegen
+
+# clean rule for target.
+CMakeFiles/test_concurrency.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_concurrency.dir/build.make CMakeFiles/test_concurrency.dir/clean
+.PHONY : CMakeFiles/test_concurrency.dir/clean
 
 #=============================================================================
 # Special targets to cleanup operation of make.
