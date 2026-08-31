@@ -1,1 +1,5 @@
-Planning/*
+Planning/*build/
+.vscode/
+*.o
+*.a
+.DS_Store
