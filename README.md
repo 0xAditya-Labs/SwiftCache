@@ -120,8 +120,11 @@ Before starting the server for the first time, you must grant execution permissi
 
 ```bash
 # 1. Make the script executable
+chmod +x scripts/check_setup.sh
+chmod +x scripts/build.sh
 chmod +x scripts/run_local.sh
-
+```
+ chmod stands for "change mode" (file permissions), and +x means "add executable permission". Earlier we talked about how Linux doesn't care if a file ends in .exe or .sh. Linux only allows a file to run as a program if its hidden "executable switch" is flipped ON. Running chmod +x scripts/run_local.sh literally just flips that switch on for that specific file.
 # 2. Start the local server [After building as shown below]
 ./scripts/run_local.sh
 ```

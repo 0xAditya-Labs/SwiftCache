@@ -26,6 +26,7 @@ public:
   void del(const std::string &key);
   void
   sweep_expired(); // remove all expired nodes; called under the CALLER's lock
+  size_t size() const;
 
 private:
   size_t capacity_;

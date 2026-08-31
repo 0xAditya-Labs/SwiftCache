@@ -19,6 +19,7 @@ public:
     void put(const std::string& key, const std::string& value, int ttl_seconds) override;
     void del(const std::string& key) override;
     void sweep_expired() override; // must lock ONE shard at a time — see TODO below
+    size_t size() const override;
 
 private:
     struct Shard {

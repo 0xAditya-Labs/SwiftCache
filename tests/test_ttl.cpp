@@ -19,7 +19,7 @@ void test_lazy_expiration() {
     // Lazy expiration on next GET should return nil and remove it
     val = cache.get("expire_me");
     assert(!val.has_value());
-    // assert(cache.size() == 0); // Removed by lazy GET
+    assert(cache.size() == 0); // Removed by lazy GET
     
     std::cout << "test_lazy_expiration passed\n";
 }
@@ -29,7 +29,7 @@ void test_active_reaper_expiration() {
     // Put a key with 1 second TTL
     cache.put("reap_me", "val2", 1);
 
-    // assert(cache.size() == 1);
+    assert(cache.size() == 1);
 
     // Start reaper with a 500ms interval
     Reaper reaper(&cache, 500);
@@ -39,7 +39,7 @@ void test_active_reaper_expiration() {
     std::this_thread::sleep_for(std::chrono::seconds(2));
 
     // The reaper should have actively removed it without us ever calling GET
-    // assert(cache.size() == 0);
+    assert(cache.size() == 0);
 
     reaper.stop();
     std::cout << "test_active_reaper_expiration passed\n";

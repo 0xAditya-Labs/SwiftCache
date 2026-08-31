@@ -60,6 +60,14 @@ std::optional<std::string> LRUCache::get(const std::string& key) {
     }
     
     Node* node = it->second;
+    
+    // Lazy expiration
+    if (node->expiry != std::chrono::steady_clock::time_point::max() &&
+        std::chrono::steady_clock::now() > node->expiry) {
+        del(key);
+        return std::nullopt;
+    }
+
     move_to_tail(node);
     return node->value;
 }
@@ -99,5 +107,17 @@ void LRUCache::del(const std::string& key) {
 }
 
 void LRUCache::sweep_expired() {
-    // Phase 1: No TTL logic yet, but method is implemented to satisfy interface.
+    auto now = std::chrono::steady_clock::now();
+    Node* curr = head_->next;
+    while (curr != tail_) {
+        Node* next = curr->next;
+        if (curr->expiry != std::chrono::steady_clock::time_point::max() && curr->expiry <= now) {
+            del(curr->key);
+        }
+        curr = next;
+    }
+}
+
+size_t LRUCache::size() const {
+    return map_.size();
 }

@@ -19,3 +19,7 @@ void GlobalLockCache::del(const std::string& key) {
 void GlobalLockCache::sweep_expired() {
     throw std::runtime_error("GlobalLockCache not yet implemented");
 }
+
+size_t GlobalLockCache::size() const {
+    throw std::runtime_error("GlobalLockCache not yet implemented");
+}

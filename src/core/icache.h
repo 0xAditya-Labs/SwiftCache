@@ -19,4 +19,6 @@ public:
     // decides its own locking strategy for this (see Reaper docs in
     // src/ttl/reaper.h).
     virtual void sweep_expired() = 0;
+
+    virtual size_t size() const = 0;
 };

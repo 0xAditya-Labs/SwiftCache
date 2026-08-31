@@ -35,3 +35,12 @@ void ShardedCache::sweep_expired() {
         shard->cache.sweep_expired();
     }
 }
+
+size_t ShardedCache::size() const {
+    size_t total = 0;
+    for (const auto& shard : shards_) {
+        std::lock_guard<std::mutex> lock(shard->mutex);
+        total += shard->cache.size();
+    }
+    return total;
+}

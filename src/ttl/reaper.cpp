@@ -7,13 +7,27 @@ Reaper::~Reaper() {
 }
 
 void Reaper::start() {
-    // Stub for Phase 2. Full implementation in Phase 4.
+    running_ = true;
+    thread_ = std::thread(&Reaper::run, this);
 }
 
 void Reaper::stop() {
-    // Stub for Phase 2. Full implementation in Phase 4.
+    if (running_) {
+        running_ = false;
+        cv_.notify_all();
+        if (thread_.joinable()) {
+            thread_.join();
+        }
+    }
 }
 
 void Reaper::run() {
-    // Stub for Phase 2. Full implementation in Phase 4.
+    while (running_) {
+        std::unique_lock<std::mutex> lock(cv_mutex_);
+        cv_.wait_for(lock, std::chrono::milliseconds(interval_ms_));
+        if (!running_) break;
+        lock.unlock(); // Release lock before calling cache methods
+        
+        cache_->sweep_expired();
+    }
 }

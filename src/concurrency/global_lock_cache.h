@@ -17,6 +17,7 @@ public:
     void put(const std::string& key, const std::string& value, int ttl_seconds) override;
     void del(const std::string& key) override;
     void sweep_expired() override;
+    size_t size() const override;
 
 private:
     std::mutex mutex_;
