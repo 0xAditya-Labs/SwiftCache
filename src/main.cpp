@@ -34,7 +34,7 @@ int main() {
         server = std::make_unique<EpollServer>();
     }
 
-    std::cout << "SwiftCache starting on port " << Config::port << "\n";
+    std::cout << "[Lifecycle] SwiftCache starting on port " << Config::port << "...\n";
     server->start(cache.get(), Config::port); // blocks forever
 
     reaper.stop();

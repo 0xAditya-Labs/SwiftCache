@@ -9,6 +9,7 @@ Reaper::~Reaper() {
 void Reaper::start() {
     running_ = true;
     thread_ = std::thread(&Reaper::run, this);
+    std::cout << "[Lifecycle] Reaper background thread started with interval " << interval_ms_ << "ms.\n";
 }
 
 void Reaper::stop() {

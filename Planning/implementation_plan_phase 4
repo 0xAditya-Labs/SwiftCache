@@ -1,0 +1,43 @@
+# Add TTL Expiration (Phase 4)
+
+This plan outlines the implementation of lazy and active expiration mechanisms for SwiftCache, completing the TTL functionality requested.
+
+## Proposed Changes
+
+### Core Logic (Lazy Expiration)
+
+#### [MODIFY] [icache.h](file:///home/chauhan/projects_in_linux/SwiftCache/src/core/icache.h)
+- Add `virtual size_t size() const = 0;` to the interface to support testing and internal size checks.
+
+#### [MODIFY] [lru_cache.h](file:///home/chauhan/projects_in_linux/SwiftCache/src/core/lru_cache.h)
+- Add `size_t size() const;` declaration.
+
+#### [MODIFY] [lru_cache.cpp](file:///home/chauhan/projects_in_linux/SwiftCache/src/core/lru_cache.cpp)
+- **`size()`**: Return `map_.size()`.
+- **`get()`**: Update the logic to check `node->expiry`. If the current time has surpassed the node's expiry, call `del(key)` and return `std::nullopt` (Lazy expiration).
+- **`sweep_expired()`**: Iterate through the intrusive doubly-linked list. For any node whose expiry time is in the past, call `del(node->key)`.
+
+### Concurrency Wrappers
+
+#### [MODIFY] [sharded_cache.h](file:///home/chauhan/projects_in_linux/SwiftCache/src/concurrency/sharded_cache.h) & [sharded_cache.cpp](file:///home/chauhan/projects_in_linux/SwiftCache/src/concurrency/sharded_cache.cpp)
+- Implement `size_t size() const override;` by locking each shard sequentially and accumulating the total size.
+
+#### [MODIFY] [global_lock_cache.h](file:///home/chauhan/projects_in_linux/SwiftCache/src/concurrency/global_lock_cache.h) & [global_lock_cache.cpp](file:///home/chauhan/projects_in_linux/SwiftCache/src/concurrency/global_lock_cache.cpp)
+- Add the `size()` override to satisfy the `ICache` interface (even though this class is currently just throwing `runtime_error` stubs).
+
+### Reaper Thread (Active Expiration)
+
+#### [MODIFY] [reaper.cpp](file:///home/chauhan/projects_in_linux/SwiftCache/src/ttl/reaper.cpp)
+- **`start()`**: Set `running_ = true` and spawn the background thread executing `Reaper::run`.
+- **`stop()`**: Set `running_ = false`, notify the condition variable `cv_` to wake up the thread immediately, and `join()` the thread.
+- **`run()`**: Loop while `running_` is true. Wait on `cv_` with a timeout of `interval_ms_`. Upon waking (if still running), release the condition variable lock and call `cache_->sweep_expired()`.
+
+### Tests
+
+#### [MODIFY] [test_ttl.cpp](file:///home/chauhan/projects_in_linux/SwiftCache/tests/test_ttl.cpp)
+- Uncomment the `assert(cache.size() == X)` lines that were previously disabled, as `size()` will now be fully implemented across the cache layers.
+
+## Verification Plan
+- Run `./scripts/build.sh` to ensure everything compiles.
+- The build script will compile `test_ttl`.
+- Execute `./build/test_ttl` to verify both lazy and active expiration behave correctly and pass all assertions.
