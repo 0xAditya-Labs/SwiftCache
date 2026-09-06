@@ -1,0 +1,93 @@
+# SwiftCache Benchmarking — Implementation Plan
+
+## What Gets Built (3 files + 1 directory)
+
+```
+tools/benchmark/load_client.cpp        [MODIFY — currently empty main()]
+scripts/end_to_end_benchmark.sh        [NEW]
+results/graphs/plot_results.py         [NEW]
+results/                               [NEW dir — created by the .sh script at runtime]
+```
+
+---
+
+## File 1: `tools/benchmark/load_client.cpp`
+
+**Role:** Pure TCP client. No server headers. Takes CLI args, runs benchmark, prints JSON to stdout.
+
+**Sections (modular):**
+1. `ZipfSampler` class — builds CDF table at construction, O(log K) per draw
+2. `BenchmarkConfig` struct — parsed from CLI args (`--host`, `--port`, `--connections`, `--duration`, `--warmup`, `--get-ratio`, `--key-space`, `--zipf-alpha`)
+3. `open_connection(host, port)` — returns a connected TCP socket fd
+4. `send_recv(fd, request)` → response string (blocking, handles partial reads until `\r\n`)
+5. `worker_thread(config, latencies_out)` — one thread per connection: Bernoulli draw → Zipf key → format command → time it → record latency (only after warmup)
+6. `compute_percentile(latencies, p)` — sort + index
+7. `main()` — parse args → spawn threads → join → compute stats → print JSON
+
+**Output (JSON to stdout):**
+```json
+{
+  "connections": 64,
+  "duration_s": 30,
+  "get_ratio": 95,
+  "total_requests": 1284000,
+  "qps": 42800.0,
+  "p50_ms": 0.41,
+  "p95_ms": 0.73,
+  "p99_ms": 1.12
+}
+```
+
+---
+
+## File 2: `scripts/end_to_end_benchmark.sh`
+
+**Role:** Orchestrator. Runs all 5 phases, patches config, rebuilds server, collects JSON results, auto-detects optimal config, generates report.
+
+**Phases:**
+- Phase A: Baseline (SHARDS=16, CONN=64, GET=95%)
+- Phase B: Shard scaling (vary SHARDS: 1→4→16→64, each 3 runs, take median QPS)
+- Phase C: Saturation (vary CONN: 16→32→64→128→256→512, detect p99>5×p50)
+- Phase D: Workload mix at [OPTIMAL_SHARDS, OPTIMAL_CONNECTIONS] (write-heavy 20%GET, TTL storm 50%GET+TTL=2s)
+- Phase E: Best-config headline (OPTIMAL_SHARDS, OPTIMAL_CONNECTIONS, GET=95%)
+
+**Key mechanisms:**
+- `sed -i` patches `config.h` for shard count changes → `cmake --build` rebuilds
+- `trap "kill $SERVER_PID" EXIT` guarantees cleanup
+- `taskset -c 0-3` pins server, `taskset -c 4-5` pins bench client
+- `sudo renice -n -20` on server (gracefully skips if no sudo)
+- All raw results written to `results/raw_results.json`
+- Calls `python3 results/graphs/plot_results.py` at end
+- Auto-generates `results/benchmark_report.md`
+
+---
+
+## File 3: `results/graphs/plot_results.py`
+
+**Role:** Reads `raw_results.json`, produces 3 PNG graphs.
+
+- `shard_scaling.png` — dual-axis bar+line (QPS bars, p99 line, vertical dashed at OPTIMAL_SHARDS)
+- `saturation_curve.png` — dual-axis line chart (QPS left, p99 right, vertical dashed at OPTIMAL_CONNECTIONS)
+- `workload_comparison.png` — grouped bar chart (p50/p95/p99 per workload type)
+
+---
+
+## Open Questions / Decisions Needed
+
+> [!IMPORTANT]
+> **Does your machine have `taskset` available?**
+> Run: `which taskset` — if not found, script will skip CPU pinning and note it.
+
+> [!IMPORTANT]
+> **Do you have `sudo` for `renice`?**
+> Script will attempt it and skip gracefully if not available. Results still valid, just slightly noisier.
+
+> [!IMPORTANT]
+> **Python + matplotlib for graphs?**
+> Run: `python3 -c "import matplotlib"` — if not installed, script will skip graph generation and note the install command.
+
+> [!NOTE]
+> The shard scaling experiment patches `config/config.h` with `sed` and rebuilds. The script restores the original value (SHARDS=16) when done.
+
+> [!NOTE]
+> TTL Storm test requires server support for TTL in SET command — confirmed in protocol: `SET key value ttl_seconds\r\n`. Already implemented.

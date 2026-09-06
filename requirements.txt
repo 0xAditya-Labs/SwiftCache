@@ -1,0 +1,7 @@
+# Python dependencies for SwiftCache benchmark graph generation
+# Used by: results/graphs/plot_results.py
+# Install automatically via: scripts/end_to_end_benchmark.sh
+# Or manually:  python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
+
+matplotlib>=3.5.0
+numpy>=1.21.0

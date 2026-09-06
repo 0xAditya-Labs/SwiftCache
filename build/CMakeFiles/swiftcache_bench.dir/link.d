@@ -2,8 +2,6 @@ swiftcache_bench: \
   /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/Scrt1.o \
   /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/crti.o \
   /usr/lib/gcc/x86_64-linux-gnu/15/crtbeginS.o \
-  /usr/lib/gcc/x86_64-linux-gnu/15/libasan_preinit.o \
-  /usr/lib/gcc/x86_64-linux-gnu/15/libasan.so \
   CMakeFiles/swiftcache_bench.dir/tools/benchmark/load_client.cpp.o \
   /usr/lib/gcc/x86_64-linux-gnu/15/libstdc++.so \
   /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/libm.so \
@@ -38,10 +36,6 @@ swiftcache_bench: \
 /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/crti.o:
 
 /usr/lib/gcc/x86_64-linux-gnu/15/crtbeginS.o:
-
-/usr/lib/gcc/x86_64-linux-gnu/15/libasan_preinit.o:
-
-/usr/lib/gcc/x86_64-linux-gnu/15/libasan.so:
 
 CMakeFiles/swiftcache_bench.dir/tools/benchmark/load_client.cpp.o:
 

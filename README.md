@@ -108,15 +108,42 @@ These are deliberately deferred, not forgotten. Each has a clear plug-in point b
 
 ## 🛠️ Prerequisites (Linux required)
 
-This project uses POSIX sockets and (later) epoll — Linux-only APIs with no native Windows equivalent. 
+This project uses POSIX sockets and (later) epoll — Linux-only APIs with no native Windows equivalent.
 
 > [!WARNING]
 > On Windows, everything below must run inside **WSL2**, not in PowerShell, Git Bash, or plain Windows gcc. Keep the repo inside the WSL filesystem (e.g. `~/swiftcache`), not under `/mnt/c/...` which is much slower.
 
-- **Linux or WSL2 Ubuntu**, with:
-  - `build-essential` (gcc/g++, make)
-  - `cmake` (>= 3.16)
-  - `git`
+### Language versions
+| Language | Version | Why |
+|----------|---------|-----|
+| **C++** | **C++17** | `if constexpr`, structured bindings, `std::optional`. Set in `CMakeLists.txt` via `CMAKE_CXX_STANDARD=17`. |
+| **Python** | **3.8+** | f-strings, `typing`, used **only** for benchmark graph generation (`results/graphs/plot_results.py`). Not needed to build or run the cache server. |
+
+### Required packages
+
+**C++ build (required for the cache server):**
+```bash
+sudo apt install build-essential cmake git
+```
+
+**Python (required only for benchmark graphs — NOT for the cache server):**
+```bash
+sudo apt install python3 python3-pip python3-venv
+```
+
+> [!NOTE]
+> On a fresh Ubuntu install, **`pip` is NOT bundled with `python3`** — it is a separate package (`python3-pip`) and must be installed explicitly. Same for `python3-venv`. The `scripts/check_setup.sh` will detect and tell you exactly what is missing.
+
+**One-command install for a fresh Ubuntu / WSL2 machine:**
+```bash
+sudo apt update && sudo apt install -y \
+  build-essential cmake git \
+  python3 python3-pip python3-venv \
+  util-linux    # provides taskset (optional, used for benchmark CPU pinning)
+```
+
+**Optional:**
+- `taskset` (from `util-linux`) — pins server and benchmark client to separate CPU cores during benchmarking to reduce noise. The benchmark script runs without it but will warn you.
 
 ---
 
@@ -127,17 +154,24 @@ This project uses POSIX sockets and (later) epoll — Linux-only APIs with no na
 chmod +x scripts/check_setup.sh
 chmod +x scripts/build.sh
 chmod +x scripts/run_local.sh
+chmod +x scripts/end_to_end_benchmark.sh
 ```
 
-### 2. Build the Project
+### 2. Verify your environment
 ```bash
-./scripts/check_setup.sh    # verifies build-essential/cmake/git are present
-./scripts/build.sh          # builds with AddressSanitizer on by default
+./scripts/check_setup.sh
+# Checks: g++, cmake, git, python3 (>=3.8), pip3, python3-venv, taskset
+# Prints a clear MISSING/OK status for each tool with install commands.
 ```
 
-### 3. Start the Server
+### 3. Build the Project
 ```bash
-./scripts/run_local.sh      # starts the server on Config::port
+./scripts/build.sh          # builds with AddressSanitizer on by default (for dev/testing)
+```
+
+### 4. Start the Server
+```bash
+./scripts/run_local.sh      # starts the server on Config::port (default: 9000)
 ```
 
 ---
@@ -147,8 +181,8 @@ chmod +x scripts/run_local.sh
 Test manually in the terminal using `nc` (netcat), then type raw commands:
 
 ```bash
-# 1. Open a connection to the server
-nc localhost 9000
+# 1. Open a connection to the server (with -C for CRLF line endings)
+nc -C localhost 9000
 
 # 2. Type your commands directly into the terminal!
 SET testkey1 value1 10
@@ -156,8 +190,49 @@ GET testkey1
 DEL testkey1
 ```
 
+What -C does in above command:
+  -C tells nc: "Whenever the user presses Enter, automatically send \r\n instead of just \n."
+
 ---
 
-## 📊 Benchmark Results
+## 📊 Benchmark
 
-*(Fill in after Phase 5 — record Config values used, QPS, p50/p95/p99, and the before/after numbers from any tuning pass.)*
+The full benchmark suite runs 5 phases (see [`docs/BENCHMARKING_COMPLETE_GUIDE.md`](docs/BENCHMARKING_COMPLETE_GUIDE.md)):
+
+| Phase | What it measures |
+|-------|-----------------|
+| A | Steady-state baseline (16 shards, 64 conn, 95% GET) |
+| B | Shard scaling (1 → 4 → 16 → 64 shards) — finds optimal shard count |
+| C | Saturation curve (16 → 512 connections) — finds server capacity limit |
+| D | Workload patterns (write-heavy, TTL storm) at optimal config |
+| E | Headline numbers at optimal config + 95% GET |
+
+**Run the full benchmark:**
+```bash
+./scripts/end_to_end_benchmark.sh
+```
+
+The script will automatically:
+1. Create a Python virtual environment at `.venv/` (first run only)
+2. Install `matplotlib` and `numpy` from `requirements.txt` into `.venv/`
+3. Build the server and bench client (ASan OFF for accurate QPS numbers)
+4. Run all 5 phases (each config × 3 runs, median taken)
+5. Generate 3 charts (PNG) and a full markdown report
+
+**Outputs:**
+```
+results/raw_results.json         — all raw numbers (machine-readable)
+results/graphs/shard_scaling.png
+results/graphs/saturation_curve.png
+results/graphs/workload_comparison.png
+results/benchmark_report.md      — auto-generated human-readable report
+```
+
+> [!NOTE]
+> The `results/` directory and `.venv/` are gitignored — they are generated output and machine-specific. Run the script on your machine to reproduce.
+
+### Benchmark Results
+
+*(Run `./scripts/end_to_end_benchmark.sh` to populate. Results will appear in `results/benchmark_report.md`.)*
+
+---

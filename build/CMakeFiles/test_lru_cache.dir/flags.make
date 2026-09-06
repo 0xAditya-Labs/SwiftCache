@@ -6,5 +6,5 @@ CXX_DEFINES =
 
 CXX_INCLUDES = -I/home/chauhan/projects_in_linux/SwiftCache/src
 
-CXX_FLAGS = -std=gnu++17 -fsanitize=address -g -O2 -Wall -Wextra
+CXX_FLAGS = -O3 -DNDEBUG -std=gnu++17 -O2 -Wall -Wextra
 

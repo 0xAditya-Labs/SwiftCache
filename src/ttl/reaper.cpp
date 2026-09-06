@@ -1,4 +1,5 @@
 #include "reaper.h"
+#include <iostream>
 
 Reaper::Reaper(ICache* cache, int interval_ms) : cache_(cache), interval_ms_(interval_ms) {}
 

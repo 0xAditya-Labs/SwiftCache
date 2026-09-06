@@ -401,18 +401,16 @@ This is what you put at the top of the README: "SwiftCache achieves X QPS at p99
 
 ---
 
-### Phase F — Phone Test (Manual, Not Automated)
+### Future Scope — Physical LAN / Mobile Device Latency Test (Optional)
 
-**Objective:** Validate latency numbers over a real physical network, separating server performance from network effects.
+**Objective:** Validate latency numbers over a real physical network, separating server processing time from physical network latency.
 
-Not automated in the script. From a phone on the same Wi-Fi, run:
+This is reserved for future scope and is not part of the standard automated test suite. If testing from an external device on the same local Wi-Fi in the future:
 ```bash
-./swiftcache_bench --host <laptop-LAN-IP> --port 7379 --connections 1 --duration 30 --get-ratio 95
+./swiftcache_bench --host <laptop-LAN-IP> --port 9000 --connections 1 --duration 30 --get-ratio 95
 ```
 
-**Expected result:** Loopback p50 ~0.4ms vs Wi-Fi p50 ~3-8ms.
-
-This dramatic jump is expected and proves a critical point: in production, network transport time (milliseconds) completely dominates server-side processing time (microseconds). Optimizing the LRU logic from 200ns to 100ns gives you almost nothing in real-world terms — the bottleneck is always the network.
+**Expected result:** Loopback p50 ~0.4ms vs Wi-Fi p50 ~3–8ms (demonstrates how network transport dominates server processing in production).
 
 ---
 
