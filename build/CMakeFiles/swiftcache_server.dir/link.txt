@@ -1,1 +1,0 @@
-/usr/bin/c++ -O3 -DNDEBUG -Wl,--dependency-file=CMakeFiles/swiftcache_server.dir/link.d CMakeFiles/swiftcache_server.dir/src/main.cpp.o -o swiftcache_server  libswiftcache_lib.a

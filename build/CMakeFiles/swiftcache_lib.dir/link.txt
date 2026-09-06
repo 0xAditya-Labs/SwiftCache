@@ -1,2 +1,0 @@
-/usr/bin/ar qc libswiftcache_lib.a CMakeFiles/swiftcache_lib.dir/src/core/lru_cache.cpp.o CMakeFiles/swiftcache_lib.dir/src/concurrency/global_lock_cache.cpp.o CMakeFiles/swiftcache_lib.dir/src/concurrency/sharded_cache.cpp.o CMakeFiles/swiftcache_lib.dir/src/ttl/reaper.cpp.o CMakeFiles/swiftcache_lib.dir/src/protocol/parser.cpp.o CMakeFiles/swiftcache_lib.dir/src/protocol/response.cpp.o CMakeFiles/swiftcache_lib.dir/src/io/threadpool_server.cpp.o CMakeFiles/swiftcache_lib.dir/src/io/epoll_server.cpp.o
-/usr/bin/ranlib libswiftcache_lib.a
