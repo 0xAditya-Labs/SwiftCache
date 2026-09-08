@@ -117,7 +117,46 @@ Config: SHARDS=16, CONNECTIONS=512, 95% GET.
 - **Saturation:** p99 exceeded 5× p50 at N/A connections; optimal = 512
 - **Write-heavy vs read-heavy:** SET is slower (malloc + string copy + possible eviction under lock)
 - **TTL storm:** Reaper thread competes for shard locks every 1s, visible in p99 distribution
-- **Network reality:** Loopback p50 ≈ 0.087ms — >99% is Linux TCP stack, not the LRU logic (~0.3µs)
+- **Network reality:** Loopback p50 ≈ 0.087ms — >99% is Linux TCP stack and kernel scheduling, not the LRU logic (~0.3µs).
+
+---
+
+## Architectural Latency Decomposition: Loopback RTT vs. Engine Logic
+
+Why is $>99\%$ of the measured $p50$ latency ($0.087\text{ ms} = 87\ \mu\text{s}$) spent in the operating system rather than the C++ cache engine? Below is the first-principles architectural breakdown on modern x86-64 hardware (~4.0 GHz, clock cycle $\tau \approx 0.25\text{ ns}$).
+
+### 1. Pure C++ LRU Cache Engine (~0.10 – 0.35 µs)
+
+Once the request buffer is in user-space, execution is strictly CPU register and cache hierarchy operations:
+
+| Subsystem Component | Latency Range | CPU Cycles | Architectural Reason |
+| :--- | :--- | :--- | :--- |
+| **Shard Mutex (Uncontended)** | 15 – 35 ns | 60 – 140 | Pthread fast-path executes `lock cmpxchg` (atomic CAS) for lock, store-release for unlock. Zero kernel syscalls on uncontended path. |
+| **Hash & Shard Selection** | 10 – 25 ns | 40 – 100 | Vectorized 64-bit hashing of key string (ALU registers) + bitwise modulo `hash & (shards - 1)`. |
+| **Hashmap Bucket Lookup** | 25 – 120 ns | 100 – 480 | Array indexing to bucket head (L1 hit: ~1–4 ns). Traversing bucket linked list involves pointer chasing (`node->next`). L1/L2 hits: ~3–5 ns/dereference; L3 miss to DRAM: ~60–100 ns. |
+| **LRU List Splice (Promotion)** | 10 – 30 ns | 40 – 120 | Double-linked list node promotion (`prev->next`, `next->prev`, `node->next = head`). Involves 4 cached pointer stores without heap allocation. |
+| **Payload Extraction / Copy** | 15 – 45 ns | 60 – 180 | L1 cache line memcpy of value string pointer and size into the response buffer. |
+| **Total Engine Time (GET)** | **75 – 255 ns** | **300 – 1,020** | **~0.1 – 0.3 µs** total pure algorithmic processing time. |
+| *Memory Allocation (SET only)* | *50 – 150 ns* | *200 – 600* | *Heap allocator (`malloc`/`ptmalloc`) node creation or tail eviction recycling.* |
+
+### 2. Linux Kernel & Loopback TCP/IP Subsystem (~40 – 86.7 µs)
+
+Even over localhost (`127.0.0.1`), packets traverse the complete Linux networking and OS scheduling pipeline:
+
+| Kernel / OS Subsystem | Latency Range | Architectural Reason |
+| :--- | :--- | :--- |
+| **User $\leftrightarrow$ Kernel Mode Switches** | 1.0 – 2.5 µs | 4 syscall transitions (`sys_sendto` & `sys_recvfrom` on client and server). Each `syscall`/`sysret` incurs ring 3 $\to$ 0 transitions, CPU state isolation, and KPTI page table swaps. |
+| **TCP Protocol Processing** | 6.0 – 15.0 µs | Two passes through the TCP state machine: `tcp_sendmsg` builds TCP headers, handles sliding window/MSS checks; `tcp_v4_rcv` verifies sequence numbers, generates TCP ACKs, and manages flow control. |
+| **Loopback Virtual Driver (`lo`)** | 3.0 – 8.0 µs | `lo_xmit` copies packet directly to the input queue, triggering `netif_rx()` and firing software interrupts (`NET_RX_SOFTIRQ`) to route packets back to the local TCP ingress. |
+| **Context Switches & Thread Wakeups** | 10.0 – 25.0 µs | Server worker sleeping on `epoll_wait` must be woken up. The Linux CFS/EEVDF scheduler saves registers, reloads page tables (CR3 switch), swaps thread context, and suffers cold L1/L2 cache penalty. Client thread repeats this on response. |
+| **Epoll & Kernel Buffer Copying** | 3.0 – 7.0 µs | `epoll_ctl`/`epoll_wait` event tree walks plus `copy_from_user` / `copy_to_user` across kernel socket buffers (`sk_buff`) and user-space memory. |
+| **Socket Queuing & In-Flight Contention** | 20.0 – 45.0 µs | Under multi-client load (64–512 connections across 12 cores), packets wait in TCP receive/send queues while worker threads process preceding requests. |
+| **Total Kernel + Network Round-Trip** | **43.0 – 102.5 µs** | **Dominates end-to-end latency ($p50 \approx 87\ \mu\text{s}$).** |
+
+### Architectural Takeaway for System Designers
+$$\frac{\text{Cache Engine Core Logic}}{\text{Total End-to-End Latency}} = \frac{\approx 0.25\ \mu\text{s}}{87.0\ \mu\text{s}} \approx \mathbf{0.29\%}$$
+
+Data structure optimizations (hash tables, linked list pointers, lock striping) operate at the **nanosecond scale**. In contrast, OS syscall boundaries, TCP state serialization, buffer memory copies, and thread scheduling operate at the **microsecond scale**. In networked systems, the kernel TCP/IP and scheduling pipeline accounts for $>99\%$ of per-request latency.
 
 ---
 
