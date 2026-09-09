@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG -Wl,--dependency-file=CMakeFiles/swiftcache_bench.dir/link.d CMakeFiles/swiftcache_bench.dir/tools/benchmark/load_client.cpp.o -o swiftcache_bench

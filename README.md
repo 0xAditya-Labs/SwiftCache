@@ -65,11 +65,24 @@ swiftcache/
 ├── tools/benchmark/load_client.cpp  — standalone load generator (Phase 5)
 ├── tests/                   — unit + concurrency tests, one file per layer
 ├── scripts/                 — build.sh, run_local.sh
-└── docs/                    — (empty; drop protocol/architecture notes here as they grow)
+└── docs/                    — Extensive documentation, architecture deep dives, and benchmarking guides.
 ```
 
 > [!IMPORTANT]
 > `main.cpp` is the single place that "plugs in" concrete choices. This dependency inversion makes the plug-in model actually work!
+
+---
+
+## 📚 Documentation
+
+The `docs/` folder contains extensive reading material for anyone looking to deeply understand the architecture, trade-offs, and benchmarking methodology:
+
+- [**SwiftCache Deep Dive**](docs/swiftcache_deep_dive.md) — High-level architecture and how the components interact.
+- [**Architecture: Epoll vs Thread Pool**](docs/ARCHITECTURE_EPOLL.md) — Detailed look at the I/O layer and future plans for event loops.
+- [**Benchmarking Guide**](docs/BENCHMARKING_COMPLETE_GUIDE.md) — How the 5-phase benchmark suite works.
+- [**Benchmarking Strategy**](docs/BENCHMARKING_STRATEGY.md) — Explanation of the different load profiles (Steady State, Write Storm, TTL Storm).
+- [**Benchmarking Setup & Reasons**](docs/BENCHMARKING_SETUP_AND_REASONS.md) — Hardware environment, parameters, and methodology.
+- [**Benchmarking Q&A**](docs/BENCHMARKING_QNA.md) — Anticipated questions about our design choices and benchmark validity.
 
 ---
 

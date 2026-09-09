@@ -1,0 +1,46 @@
+1. by using constexpr, Do you want to say that problem actually was that codes in output of epoll are different for different OS and gcc also handles the code of current working OS only, so we need to use this according to software in future
+
+2. git diff - this vs 1 older git commit difference 
+git reset --hard - go to last commit 
+git  log --- gives u entire history on enterig regularly one by one (need 'q' for exit and give detailed ans)
+git log --oneline gives u cleaner one line ans 
+
+
+| asset() is a macro -- that checks if condition is right, else raise the error woth the condn and line number 
+
+
+
+
+
+3. Next Steps to Fix Your Setup
+To get your code compiling and fix the red squiggly lines in VS Code, follow these steps:
+
+Install WSL: Open your standard Windows PowerShell as an Administrator and type wsl --install. Press Enter.
+
+Restart: Restart your computer when it finishes (this will install Ubuntu Linux system-wide).
+
+Install C++ Tools in Linux: Once you open the new Ubuntu terminal, update it and install the C++ compiler by running:sudo apt update && sudo apt install build-essential cmake gdb
+
+Connect VS Code: Open VS Code, go to the Extensions tab, and install the official "WSL" extension by Microsoft.
+
+Reopen the Project: Click the blue >< icon in the absolute bottom-left corner of VS Code and select "Connect to WSL".
+
+This will reopen your current project inside the Linux environment. The red squiggly lines will disappear, IntelliSense will find the standard library, and your epoll code will compile successfully.
+
+
+4.
+We did install wsl extension
+Changed the above pic to ubbuntu 
+And  then did ctrl + shift + p and did local ...
+What are we doing here and whhy in simple and right conditions 
+
+2. To run the test conditions, we build the project into single file and then run it 
+
+|>| Actually linux and windows talk to each other (bcz diff format) via a network protocol only 
+So same server, a network layer involved for sending bytes 
+
+|>| cmake read the cmakelists and made the plan (makeFile)
+make instruction took the makefile and created the final files(in that process many messy files were also made that were temporary or irrelevent - take only one that is necessary)
+
+|>| concurrent user/request mean all rqquest accessing same resource 
+
