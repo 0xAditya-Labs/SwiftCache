@@ -2,10 +2,7 @@
   <h1>⚡ SwiftCache</h1>
   <p><b>A thread-safe, sharded, concurrent in-memory LRU cache server in C++</b></p>
 
-  [![C++17](https://img.shields.io/badge/C%2B%2B-17-blue.svg)](https://en.cppreference.com/w/cpp/17)
-  [![Linux](https://img.shields.io/badge/Platform-Linux%20%2F%20WSL2-orange)](https://ubuntu.com/)
-  [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](#)
-  [![Build: CMake](https://img.shields.io/badge/Build-CMake-red)](https://cmake.org/)
+  [![C++17](https://img.shields.io/badge/C%2B%2B-17-blue.svg)](https://en.cppreference.com/w/cpp/17) [![Linux](https://img.shields.io/badge/Platform-Linux%20%2F%20WSL2-orange)](https://ubuntu.com/) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](#) [![Build: CMake](https://img.shields.io/badge/Build-CMake-red)](https://cmake.org/)
 </div>
 
 > [!NOTE] 
