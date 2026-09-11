@@ -262,3 +262,4 @@ These are deliberately deferred, not forgotten. Each has a clear plug-in point b
 - **Replication**: Primary syncs writes to a replica node.
 - **Consistent hashing**: The natural next step after in-process sharding.
 - **MVCC-lite**: Version keys instead of locking, so reads never block writes.
+- **Adjusting shard size by monitoring**: We would monitor the traffic on different shard and will get to know the appropriate size for the shard for improving performance.

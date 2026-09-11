@@ -1,0 +1,5 @@
+non_github_docs/
+Planning/
+build/
+*.code-workspace
+.vscode/
